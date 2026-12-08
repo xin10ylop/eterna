@@ -39,7 +39,7 @@
   /* ───────── Seed (from src/data/seed.ts) ───────── */
   const ZONES = [
     { id: 'hair', label: 'Hair', x: 61, y: 3.5 },
-    { id: 'face', label: 'Face', x: 42.5, y: 10.2 },
+    { id: 'face', label: 'Face', x: 44.5, y: 10.8 },
     { id: 'lips', label: 'Lips', x: 50, y: 11.7 },
     { id: 'torso', label: 'Body', x: 50, y: 36 },
     { id: 'hands', label: 'Hands', x: 9, y: 50 },

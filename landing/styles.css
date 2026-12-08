@@ -66,6 +66,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
 h1, h2, h3, p { margin: 0; }
 p, li { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 ::selection { background: var(--accent-soft); color: var(--accent-ink); }
 html { scrollbar-color: #D8CCC4 transparent; }
@@ -194,13 +195,12 @@ q { quotes: "“" "”"; color: var(--ink); font-weight: 500; }
 /* ───── Nav ───── */
 .nav {
   position: sticky; top: 0; z-index: 50;
-  transition: background-color var(--t) var(--ease), box-shadow var(--t) var(--ease), backdrop-filter var(--t) var(--ease);
+  transition: background-color var(--t) var(--ease), box-shadow var(--t) var(--ease);
 }
+/* Solid once stuck: nothing dark (the phone's notch, the avatar) smears through the bar. */
 .nav.is-stuck {
-  background: rgba(255,255,255,.78);
-  backdrop-filter: saturate(1.6) blur(18px);
-  -webkit-backdrop-filter: saturate(1.6) blur(18px);
-  box-shadow: 0 1px 0 rgba(84,46,32,.06);
+  background: #fff;
+  box-shadow: 0 1px 0 var(--line);
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
 .nav-links { display: flex; gap: 6px; }
