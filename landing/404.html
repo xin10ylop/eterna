@@ -6,15 +6,16 @@
   <title>Page not found — Eterna</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/kalnia.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <style>
     .nf { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 40px 24px; }
     .nf-inner { display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 520px; }
-    .nf .marker-demo { position: relative; width: 120px; height: 120px; display: grid; place-items: center; margin-bottom: 8px; }
-    .nf .marker-demo::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(148,71,47,.35) 0%, rgba(148,71,47,.12) 45%, rgba(148,71,47,0) 70%); animation: breathe 2.8s ease-in-out infinite; }
-    .nf .marker-demo::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; position: relative; }
+    .nf .marker-demo { position: relative; width: 72px; height: 72px; display: grid; place-items: center; margin-bottom: 8px; }
+    .nf .marker-demo::before { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 1px solid rgba(148,71,47,.7); animation: ripple 3.2s var(--ease-out-expo) infinite; }
+    .nf .marker-demo::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2.5px solid #fff; position: relative; box-shadow: 0 3px 8px rgba(84,46,32,.3); }
+    @media (prefers-reduced-motion: reduce) { .nf .marker-demo::before { animation: none; transform: scale(1.8); opacity: .5; } }
   </style>
 </head>
 <body>

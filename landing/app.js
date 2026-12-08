@@ -38,9 +38,9 @@
 
   /* ───────── Seed (from src/data/seed.ts) ───────── */
   const ZONES = [
-    { id: 'hair', label: 'Hair', x: 50, y: 4 },
-    { id: 'face', label: 'Face', x: 44, y: 9.5 },
-    { id: 'lips', label: 'Lips', x: 50, y: 13 },
+    { id: 'hair', label: 'Hair', x: 61, y: 3.5 },
+    { id: 'face', label: 'Face', x: 42.5, y: 10.2 },
+    { id: 'lips', label: 'Lips', x: 50, y: 11.7 },
     { id: 'torso', label: 'Body', x: 50, y: 36 },
     { id: 'hands', label: 'Hands', x: 9, y: 50 },
     { id: 'hips', label: 'Hips', x: 66, y: 44 },
@@ -230,30 +230,39 @@
   });
 
   /* ───────── Markers (shared renderer) ───────── */
-  function renderMarkers(container, { active = null, onPick, tags = false } = {}) {
+  // Only points that matter are drawn: zones that need you, plus the one you selected.
+  // Calm zones stay off the body, so the figure never reads as a constellation.
+  function renderMarkers(container, { active = null, onPick } = {}) {
     const prev = container._counts || {};
+    const shown = container._shown || new Set();
+    const next = new Set();
     container.innerHTML = '';
     const counts = {};
     ZONES.forEach((z) => {
       const n = zoneCount(z.id);
       counts[z.id] = n;
+      const calming = !n && prev[z.id] > 0;
+      if (!n && active !== z.id && !calming) return;
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'marker' + (n ? ' is-due' : '') + (active === z.id ? ' is-active' : '');
+      b.className = 'marker' + (n || calming ? ' is-due' : '') + (active === z.id ? ' is-active' : '') + (shown.has(z.id) ? '' : ' is-new');
       b.style.left = z.x + '%';
       b.style.top = z.y + '%';
       b.dataset.zone = z.id;
       b.setAttribute('aria-label', `${z.label}${n ? `, ${plural(n, 'thing', 'things')} due` : ', on track'}`);
-      b.innerHTML = `<span class="aura"></span><span class="core"></span>${n > 1 ? `<span class="count">${n}</span>` : ''}<span class="ring"></span>${tags ? `<span class="marker-tag">${z.label}</span>` : ''}`;
-      // A zone that just became calm fades its glow out instead of snapping off.
-      if (!n && prev[z.id]) {
-        b.classList.add('is-due', 'is-calming');
-        setTimeout(() => b.classList.remove('is-due', 'is-calming'), reduced() ? 0 : 600);
+      b.innerHTML = '<span class="ripple"></span><span class="dot"></span>';
+      // A zone that just became calm fades its point out instead of snapping off.
+      if (calming) {
+        b.classList.add('is-calming');
+        const keep = active === z.id;
+        setTimeout(() => { if (keep) b.classList.remove('is-due', 'is-calming'); else b.remove(); }, reduced() ? 0 : 500);
       }
+      if (!calming || active === z.id) next.add(z.id);
       b.addEventListener('click', () => onPick && onPick(z.id, b));
       container.appendChild(b);
     });
     container._counts = counts;
+    container._shown = next;
   }
 
   /* ───────── HERO PHONE ───────── */
@@ -414,7 +423,7 @@
       buzz(5);
       active = id;
       renderTabs(); renderPanel(true);
-      renderMarkers(markers, { active, onPick: (zid) => select(zid), tags: true });
+      renderMarkers(markers, { active, onPick: (zid) => select(zid) });
       if (focus) $('#zt-' + id).focus();
     }
     tabs.addEventListener('keydown', (e) => {
@@ -431,7 +440,7 @@
     });
     function render() {
       renderTabs(); renderPanel(false);
-      renderMarkers(markers, { active, onPick: (zid) => select(zid), tags: true });
+      renderMarkers(markers, { active, onPick: (zid) => select(zid) });
     }
     listeners.add(render);
     render();
