@@ -20,9 +20,8 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
   <link rel="preload" as="image" href="/assets/avatar.webp" type="image/webp" fetchpriority="high">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <style>:root{--avatar-blur:url("data:image/webp;base64,UklGRigEAABXRUJQVlA4WAoAAAAQAAAAFQAAMQAAQUxQSEICAAABoC3JtmnbqjHmvLZt27Zt27Zt27Zt27Zt323vfSbqYa019i9ExATQ+pzvfroqI5Ccsa9l6dHkaZFnHVP4GjEt8I5l5WeMMvB+w8eEtMiLlqWvE9MCb1tWfk56YPxfrWr/m4yQkjF/bW3t0uQJgUUettLKpxcjtIjM1mOtWjswD7FZzgEO23TYI8lbXWvRrPA2smaRVxxp9T6hSWCKroGPrLXyza6hGQgNGWv79gmWWnjCi25C1pBzkccs31C66oFe3SQw1T/OtYi1Vi47g90zESHnKD9nc0st3ZG3PJUcAm94Bvc3u4vj/ABCZMah/ukmbLPW2raJpuyo5iRmbOI5bGOpWroVJ7st+VjcWk7HNRYNhVczed8D5Ew6chm8bdlQ+iacU05G/qgrMd4vVg2Vv0/AMj4y1nkOz8O0PdYWY6ztmYY5Brz4Qr/MmazN0u++sLRtUvjAKx/yEiJfW/jB2xZ+EyLn+uwGR05BxlOO+MyjjvgcGZMcuAkEci5wyOsvcshLyQkQs4adHfbMYx1y14YsAkQWsvDQfS1cjEjLwPh/6j476d8TEVoReU2330pfJ5KYc4duta7eQZ52k66woN44mtusZp9y0HvJUiKv65zTjPgeIQU+0YXm1e8iISHwsS43usiLOv+s+jKRxJzL7Z164g6vJU/b3Z/H4WsPSstYzo/gHVcjS4lM71vwpjMRUwJj974Iz/aNQ0jL2z6A13tGNUn/x/Cm0xJTMk72Xab51QvIUgKX/XcW073686WEJlZQOCDAAQAAMAkAnQEqFgAyAD7RXKZPqCSjIigYCqkAGglkAL9sDXMNP8VAbyEjWdwDrNvYwaTCCpdRVV89Xtkr3VtRnU3BlOZ8iLifuDwsG1E7TFLt3e/pMAD+FiXi9N7AmrygdIZwEJX9KhIo5tBvIQ4AE1BvCQdA/WjgAYvQ7JqVv5pkWV3O31hKsK7REB1YMESzfj5tgwUba8tnnsbas/aGof3zLIY+l4A6gHaxf//g8brVWpn14ItKH9pppOfrJ/DlUn+9/u9qWC5Ntb2QQ35xp/cfI0xQi8YVSqp4As7Br/w27mi2heg7Gek86yrAxBMUVeuekkePQ+29imbUiiSoUn9GsmFfJvkKcwi8I252UqG2Mv6icAIkyt71mOXGUhr700fBsuxGV/smu5Mz3a5+CPeuCk8aZY3h73kshws7A54o+yQ1bWB1ekvJFiUh1muWC9/wQ7NW6+ZZeW3CfbWxL4zSM+I6i2AHLwtxxrfwpyowjrsP9CPDq33tpAvT0BUpiW2t32z7T5/dPnCv0/5/+ahsJrOYcnEmLUyIFEQU5Ws86XZRd6ldvU9ynVR9jmMCeDY8oPUGSIbzN9H+ugRftRgAAA==")}</style>
   <script>document.documentElement.classList.add('js')</script>
@@ -53,14 +52,13 @@
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow reveal"><span class="dot-live" aria-hidden="true"></span> In development · Coming to iOS</p>
-          <h1 class="display reveal" style="--d:60ms">Everything you do to feel beautiful, <em>remembered.</em></h1>
-          <p class="lede reveal" style="--d:120ms">Eterna keeps your treatments, practitioners and budget on a living map of you. A soft glow shows what's due, every session is remembered, and the months ahead stop being a surprise.</p>
-          <div class="hero-ctas reveal" style="--d:180ms">
+          <h1 class="display">Everything you do to feel beautiful, <em>remembered.</em></h1>
+          <p class="lede">Eterna keeps your treatments, practitioners and budget on a living map of you. A soft glow shows what's due, every session is remembered, and the months ahead stop being a surprise.</p>
+          <div class="hero-ctas">
             <a href="#plan" class="btn btn-primary btn-lg">Build your plan <span class="btn-meta">30 sec</span></a>
             <a href="#map" class="btn btn-ghost btn-lg">See how it works</a>
           </div>
-          <p class="fineprint reveal" style="--d:240ms">No sign-up. Nothing you type leaves your browser.</p>
+          <p class="fineprint"><span class="dot-live" aria-hidden="true"></span>Coming to iOS. No sign-up, and nothing you type leaves your browser.</p>
         </div>
 
         <div class="hero-stage reveal" style="--d:120ms">
@@ -101,7 +99,7 @@
               <div class="ph-tabs" aria-hidden="true">
                 <span class="tab is-on"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</span>
                 <span class="tab"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Planning</span>
-                <span class="tab-plus">+</span>
+                <span class="tab-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
                 <span class="tab"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Discover</span>
                 <span class="tab"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="M3.5 10h17M16 14.5h1.5"/></svg>Budget</span>
               </div>
@@ -133,8 +131,7 @@
     <!-- ───────────────────────── THE MAP ───────────────────────── -->
     <section class="section" id="map">
       <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker">The map</p>
+        <header class="section-head">
           <h2 class="display-2">A map of you, <em>not a list.</em></h2>
           <p class="lede">Seven fixed zones. Each one gathers every treatment that belongs to it, so the map never gets crowded however much you track. Calm zones show a faint glass ring. A zone that needs you glows softly, like light under the skin.</p>
         </header>
@@ -163,8 +160,7 @@
     <section class="section section-tint" id="history">
       <div class="wrap split">
         <div class="split-copy">
-          <header class="section-head left reveal">
-            <p class="kicker">History</p>
+          <header class="section-head left">
             <h2 class="display-2">Every session, <em>remembered.</em></h2>
             <p class="lede">The exact product, the exact amount, who did it, and what they told you. Next time someone asks <q>what did you have last time?</q>, you'll know.</p>
           </header>
@@ -194,8 +190,7 @@
     <!-- ───────────────────────── PLANNING + BUDGET ───────────────────────── -->
     <section class="section" id="ahead">
       <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker">Planning &amp; budget</p>
+        <header class="section-head">
           <h2 class="display-2">The months ahead, <em>at a glance.</em></h2>
           <p class="lede">Every booking lands on your calendar and in your forecast. Eterna adds what's booked to what's due, so you can see next month's spend before it arrives.</p>
         </header>
@@ -208,7 +203,7 @@
               <button class="icon-btn" data-cal-next aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
             </header>
             <div class="cal-dow" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
-            <div class="cal-grid" data-cal-grid role="grid"></div>
+            <div class="cal-grid" data-cal-grid role="group" aria-label="Days of the month"></div>
             <div class="cal-agenda" data-cal-agenda aria-live="polite"></div>
           </article>
 
@@ -249,8 +244,7 @@
     <!-- ───────────────────────── PLAN DEMO (the aha moment) ───────────────────────── -->
     <section class="section section-tint plan-section" id="plan">
       <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker">Try it</p>
+        <header class="section-head">
           <h2 class="display-2">Your year of rituals, <em>in 30 seconds.</em></h2>
           <p class="lede">Three quick questions. Eterna builds the plan, forecasts the cost, and shows you the year ahead, the same way it will on your phone.</p>
         </header>
@@ -346,39 +340,41 @@
     <!-- ───────────────────────── CRAFT ───────────────────────── -->
     <section class="section" id="craft">
       <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker">Craft</p>
+        <header class="section-head">
           <h2 class="display-2">Small things, <em>done right.</em></h2>
           <p class="lede">Nobody notices these when they're right. Everyone notices when they're wrong. Try them.</p>
         </header>
 
         <div class="craft-grid">
-          <article class="card craft reveal">
+          <article class="card craft wide reveal">
             <div class="craft-demo">
               <span class="craft-num"><span class="roll" data-roll="eur" data-value="0" data-craft-roll>€0</span></span>
               <button class="btn btn-soft btn-sm" data-craft-reroll>Log a €45 visit</button>
             </div>
+<div class="craft-text">
             <h3>Numbers roll, once.</h3>
             <p>Amounts move to their new value so you can see them change. They roll on first view, then just appear. The same flourish every time gets old fast.</p>
+            </div>
           </article>
-
           <article class="card craft reveal" style="--d:60ms">
             <div class="craft-demo">
               <button class="btn btn-primary press-demo" data-press-demo>Hold me</button>
             </div>
+<div class="craft-text">
             <h3>Pressed before you lift.</h3>
             <p>Every tap answers in under 100&nbsp;ms with a press state, and a light buzz on phones that support it. Bookings show as done instantly while the server catches up.</p>
+            </div>
           </article>
-
-          <article class="card craft reveal" style="--d:120ms">
+          <article class="card craft reveal">
             <div class="craft-demo">
               <div class="mini-skel" aria-hidden="true"><span></span><span></span><span class="s"></span></div>
             </div>
+<div class="craft-text">
             <h3>Skeletons, not spinners.</h3>
             <p>A soft outline of the screen breathes while it loads, so you already know where everything goes. Anything faster than 300&nbsp;ms shows nothing at all.</p>
+            </div>
           </article>
-
-          <article class="card craft reveal privacy-scope" data-privacy-scope>
+          <article class="card craft wide reveal privacy-scope" data-privacy-scope style="--d:80ms">
             <div class="craft-demo">
               <span class="craft-num"><span class="money">€1,240</span></span>
               <button class="lock" data-privacy-toggle aria-pressed="false">
@@ -387,26 +383,30 @@
                 <span data-privacy-label>Hide amounts</span>
               </button>
             </div>
+<div class="craft-text">
             <h3>One tap to hide what's private.</h3>
             <p>For when someone's reading over your shoulder. Every amount turns to dots, and your history stays on your phone.</p>
+            </div>
           </article>
-
-          <article class="card craft reveal" style="--d:60ms">
+          <article class="card craft wide reveal">
             <div class="craft-demo icons">
               <figure><img src="/assets/icon-light.svg" alt="" width="58" height="58" loading="lazy"><figcaption>Light</figcaption></figure>
               <figure><img src="/assets/icon-dark.svg" alt="" width="58" height="58" loading="lazy"><figcaption>Dark</figcaption></figure>
               <figure><img src="/assets/icon-tinted.svg" alt="" width="58" height="58" loading="lazy"><figcaption>Tinted</figcaption></figure>
             </div>
+<div class="craft-text">
             <h3>At home on every home screen.</h3>
             <p>Dark and tinted icons that change with your home screen instead of looking pasted on. Shadows are tinted too: warm, never muddy black.</p>
+            </div>
           </article>
-
           <article class="card craft reveal" style="--d:120ms">
             <div class="craft-demo">
               <p class="motion-state" data-motion-state>Motion is on</p>
             </div>
+<div class="craft-text">
             <h3>Still, when you ask for still.</h3>
             <p>The slow background behind this page pauses on low battery or when the tab is hidden, and goes fully still if your device asks for reduced motion.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -414,7 +414,7 @@
 
     <!-- ───────────────────────── LAUNCH ───────────────────────── -->
     <section class="section launch" id="launch">
-      <div class="wrap launch-inner reveal">
+      <div class="wrap launch-inner">
         <img class="launch-icon" src="/assets/icon-light.svg" alt="" width="88" height="88" loading="lazy">
         <h2 class="display-2">Coming to <em>iOS.</em></h2>
         <p class="lede">Eterna is in development: designed, built and tested on a real phone, one detail at a time. This page is a preview of how it will feel on day one.</p>
@@ -427,7 +427,7 @@
     <div class="wrap footer-inner">
       <span class="wordmark small">ETERNA</span>
       <p>A beauty &amp; wellness ritual tracker. In development, 2026.</p>
-      <a href="#top" class="to-top">Back to top ↑</a>
+      <a href="#top" class="to-top">Back to top <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
     </div>
   </footer>
 

@@ -483,7 +483,7 @@
         const has = apptsOn(date).length > 0;
         const cls = ['day', has && 'has-appt', iso(date) === iso(today) && 'is-today', date < today && 'is-past'].filter(Boolean).join(' ');
         const label = `${fmtDay.format(date)}${has ? `, ${plural(apptsOn(date).length, 'booking', 'bookings')}` : ''}`;
-        html += `<button type="button" class="${cls}" data-date="${iso(date)}" role="gridcell" aria-selected="${iso(date) === iso(selected)}" aria-label="${label}"><span>${d}</span></button>`;
+        html += `<button type="button" class="${cls}" data-date="${iso(date)}" aria-pressed="${iso(date) === iso(selected)}" aria-label="${label}"><span>${d}</span></button>`;
       }
       grid.innerHTML = html;
       if (dir) {
@@ -508,7 +508,7 @@
       }
       // Never a dead end: an empty day always offers the way to the next booking.
       const next = state.appts.filter((a) => a.date >= selected).sort((a, b) => a.date - b.date)[0];
-      agenda.innerHTML = head + `<div class="empty-day"><span>Nothing booked this day.</span>${next ? `<button type="button" data-jump="${iso(next.date)}">Next: ${T[next.t].name}, ${fmtMonD.format(next.date)} →</button>` : ''}</div>`;
+      agenda.innerHTML = head + `<div class="empty-day"><span>Nothing booked this day.</span>${next ? `<button type="button" data-jump="${iso(next.date)}">Next: ${T[next.t].name}, ${fmtMonD.format(next.date)} <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ''}</div>`;
       const jump = $('[data-jump]', agenda);
       if (jump) jump.addEventListener('click', () => {
         const d = next.date;
@@ -527,8 +527,8 @@
       buzz(4);
       const [y, m, d] = b.dataset.date.split('-').map(Number);
       selected = new Date(y, m - 1, d);
-      $$('[aria-selected="true"]', grid).forEach((x) => x.setAttribute('aria-selected', 'false'));
-      b.setAttribute('aria-selected', 'true');
+      $$('[aria-pressed="true"]', grid).forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
       renderAgenda();
     });
     $('[data-cal-prev]').addEventListener('click', () => { offset--; render(-1); });
@@ -622,7 +622,6 @@
       const on = btn.getAttribute('aria-pressed') !== 'true';
       btn.setAttribute('aria-pressed', String(on));
       scope.classList.toggle('is-private', on);
-      $('[data-privacy-label]', btn).textContent = on ? 'Show amounts' : 'Hide amounts';
     });
   });
 
