@@ -21,7 +21,7 @@
 
   <link rel="preload" as="image" href="/assets/avatar.webp" type="image/webp" fetchpriority="high">
   <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/kalnia.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hedvig-letters-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <style>:root{--avatar-blur:url("data:image/webp;base64,UklGRigEAABXRUJQVlA4WAoAAAAQAAAAFQAAMQAAQUxQSEICAAABoC3JtmnbqjHmvLZt27Zt27Zt27Zt27Zt323vfSbqYa019i9ExATQ+pzvfroqI5Ccsa9l6dHkaZFnHVP4GjEt8I5l5WeMMvB+w8eEtMiLlqWvE9MCb1tWfk56YPxfrWr/m4yQkjF/bW3t0uQJgUUettLKpxcjtIjM1mOtWjswD7FZzgEO23TYI8lbXWvRrPA2smaRVxxp9T6hSWCKroGPrLXyza6hGQgNGWv79gmWWnjCi25C1pBzkccs31C66oFe3SQw1T/OtYi1Vi47g90zESHnKD9nc0st3ZG3PJUcAm94Bvc3u4vj/ABCZMah/ukmbLPW2raJpuyo5iRmbOI5bGOpWroVJ7st+VjcWk7HNRYNhVczed8D5Ew6chm8bdlQ+iacU05G/qgrMd4vVg2Vv0/AMj4y1nkOz8O0PdYWY6ztmYY5Brz4Qr/MmazN0u++sLRtUvjAKx/yEiJfW/jB2xZ+EyLn+uwGR05BxlOO+MyjjvgcGZMcuAkEci5wyOsvcshLyQkQs4adHfbMYx1y14YsAkQWsvDQfS1cjEjLwPh/6j476d8TEVoReU2330pfJ5KYc4duta7eQZ52k66woN44mtusZp9y0HvJUiKv65zTjPgeIQU+0YXm1e8iISHwsS43usiLOv+s+jKRxJzL7Z164g6vJU/b3Z/H4WsPSstYzo/gHVcjS4lM71vwpjMRUwJj974Iz/aNQ0jL2z6A13tGNUn/x/Cm0xJTMk72Xab51QvIUgKX/XcW073686WEJlZQOCDAAQAAMAkAnQEqFgAyAD7RXKZPqCSjIigYCqkAGglkAL9sDXMNP8VAbyEjWdwDrNvYwaTCCpdRVV89Xtkr3VtRnU3BlOZ8iLifuDwsG1E7TFLt3e/pMAD+FiXi9N7AmrygdIZwEJX9KhIo5tBvIQ4AE1BvCQdA/WjgAYvQ7JqVv5pkWV3O31hKsK7REB1YMESzfj5tgwUba8tnnsbas/aGof3zLIY+l4A6gHaxf//g8brVWpn14ItKH9pppOfrJ/DlUn+9/u9qWC5Ntb2QQ35xp/cfI0xQi8YVSqp4As7Br/w27mi2heg7Gek86yrAxBMUVeuekkePQ+29imbUiiSoUn9GsmFfJvkKcwi8I252UqG2Mv6icAIkyt71mOXGUhr700fBsuxGV/smu5Mz3a5+CPeuCk8aZY3h73kshws7A54o+yQ1bWB1ekvJFiUh1muWC9/wQ7NW6+ZZeW3CfbWxL4zSM+I6i2AHLwtxxrfwpyowjrsP9CPDq33tpAvT0BUpiW2t32z7T5/dPnCv0/5/+ahsJrOYcnEmLUyIFEQU5Ws86XZRd6ldvU9ynVR9jmMCeDY8oPUGSIbzN9H+ugRftRgAAA==")}</style>
   <script>document.documentElement.classList.add('js')</script>
@@ -78,12 +78,14 @@
           <div class="phone" data-phone>
             <div class="phone-screen">
               <div class="status" aria-hidden="true"><span>9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div>
+              <div class="ph-views">
+              <div class="ph-view is-on" data-view="home" id="pv-home" role="tabpanel" aria-labelledby="pt-home">
               <div class="ph-header">
                 <div>
                   <p class="ph-title"><span data-daypart>Good evening</span>, Lina</p>
                   <p class="ph-sub" aria-live="polite"><span class="roll" data-roll="int" data-attn-count>3</span> <span data-attn-label>things need attention</span></p>
                 </div>
-                <span class="ph-face"><img src="/assets/avatar-face.webp" alt="" width="36" height="36"></span>
+                <span class="ph-face" aria-hidden="true">L</span>
               </div>
 
               <div class="ph-avatar">
@@ -95,13 +97,47 @@
               </div>
 
               <div class="ph-rail" data-rail role="list" aria-label="Needs attention"></div>
+              </div>
 
-              <div class="ph-tabs" aria-hidden="true">
-                <span class="tab is-on"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</span>
-                <span class="tab"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Planning</span>
-                <span class="tab-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-                <span class="tab"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Discover</span>
-                <span class="tab"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="M3.5 10h17M16 14.5h1.5"/></svg>Budget</span>
+              <div class="ph-view ph-page" data-view="planning" id="pv-planning" role="tabpanel" aria-labelledby="pt-planning" hidden>
+                <p class="ph-title">Planning</p>
+                <div class="pp-cal">
+                  <p class="pp-month" data-pp-month></p>
+                  <div class="pp-dow" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+                  <div class="pp-grid" data-pp-grid></div>
+                </div>
+                <p class="pp-label">Coming up</p>
+                <ul class="pp-list" data-pp-upcoming></ul>
+              </div>
+
+              <div class="ph-view ph-page" data-view="discover" id="pv-discover" role="tabpanel" aria-labelledby="pt-discover" hidden>
+                <p class="ph-title">Discover</p>
+                <p class="ph-sub">The places that look after you</p>
+                <ul class="pp-list pp-clinics" data-pp-clinics></ul>
+              </div>
+
+              <div class="ph-view ph-page" data-view="budget" id="pv-budget" role="tabpanel" aria-labelledby="pt-budget" hidden>
+                <p class="ph-title">Budget</p>
+                <div class="pb-card">
+                  <p class="pp-label">Spent this month</p>
+                  <p class="pb-big" data-pb-spent>€0</p>
+                  <p class="ph-sub" data-pb-planned></p>
+                  <div class="pb-split">
+                    <div><span>Still booked</span><b class="accent" data-pb-booked>€0</b></div>
+                    <div><span data-pb-next-label>Expected next month</span><b data-pb-next>€0</b></div>
+                  </div>
+                </div>
+                <p class="pp-label">Upcoming</p>
+                <ul class="pp-list" data-pb-upcoming></ul>
+              </div>
+              </div>
+
+              <div class="ph-tabs" role="tablist" aria-label="App sections" data-ph-tabs>
+                <button type="button" class="tab is-on" role="tab" id="pt-home" aria-controls="pv-home" aria-selected="true" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+                <button type="button" class="tab" role="tab" id="pt-planning" aria-controls="pv-planning" aria-selected="false" tabindex="-1" data-tab="planning"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Planning</button>
+                <button type="button" class="tab-plus" data-ph-add aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                <button type="button" class="tab" role="tab" id="pt-discover" aria-controls="pv-discover" aria-selected="false" tabindex="-1" data-tab="discover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Discover</button>
+                <button type="button" class="tab" role="tab" id="pt-budget" aria-controls="pv-budget" aria-selected="false" tabindex="-1" data-tab="budget"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="M3.5 10h17M16 14.5h1.5"/></svg>Budget</button>
               </div>
 
               <!-- Zone sheet -->
@@ -110,7 +146,7 @@
                 <span class="grabber" aria-hidden="true"></span>
                 <div class="sheet-head">
                   <h2 id="sheet-title" data-sheet-title>Face</h2>
-                  <button class="icon-btn" data-sheet-close aria-label="Close zone">
+                  <button class="icon-btn" data-sheet-close aria-label="Close">
                     <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
                   </button>
                 </div>

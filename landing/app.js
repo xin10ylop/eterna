@@ -371,10 +371,128 @@
     scrim.addEventListener('click', closeSheet);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
 
+    /* ── Tab bar: every tab opens its own screen, like the app ── */
+    const phoneEl = $('[data-phone]');
+    const tabBar = $('[data-ph-tabs]');
+    const tabBtns = $$('.tab', tabBar);
+    let view = 'home';
+    const monthOf = monthStart(today);
+    const spentIn = (m) => SESSIONS.filter((x) => sameMonth(x.date, m)).reduce((a, x) => a + x.price, 0);
+    const bookedIn = (m) => state.appts.filter((a) => sameMonth(a.date, m)).reduce((x, a) => x + a.price, 0);
+    const upcoming = (n) => state.appts.filter((a) => a.date >= today).sort((a, b) => a.date - b.date).slice(0, n);
+    const apptRow = (a) => `<li><span class="pp-date"><small>${fmtMonShort.format(a.date)}</small>${a.date.getDate()}</span><div class="grow"><div class="s-name">${T[a.t].name}</div><div class="s-sub">${a.time} · ${CLINICS[a.clinic]}</div></div><b class="pp-price">${eur(a.price)}</b></li>`;
+
+    function renderPlanning() {
+      $('[data-pp-month]').textContent = fmtMonthYear.format(monthOf);
+      const lead = (monthOf.getDay() + 6) % 7;
+      const daysIn = new Date(monthOf.getFullYear(), monthOf.getMonth() + 1, 0).getDate();
+      const booked = new Set(state.appts.map((a) => iso(a.date)));
+      let html = '<span></span>'.repeat(lead);
+      for (let d = 1; d <= daysIn; d++) {
+        const date = new Date(monthOf.getFullYear(), monthOf.getMonth(), d);
+        const cls = [iso(date) === iso(today) && 'is-today', booked.has(iso(date)) && 'has-appt', date < today && 'is-past'].filter(Boolean).join(' ');
+        html += `<span class="${cls}">${d}</span>`;
+      }
+      $('[data-pp-grid]').innerHTML = html;
+      const up = upcoming(4);
+      $('[data-pp-upcoming]').innerHTML = up.length ? up.map(apptRow).join('') : '<li class="pp-empty">Nothing booked yet. Book from Home when something is due.</li>';
+    }
+    function renderDiscover() {
+      const byClinic = {};
+      TREATMENTS.forEach((t) => { (byClinic[t.clinic] = byClinic[t.clinic] || []).push(t); });
+      $('[data-pp-clinics]').innerHTML = Object.entries(byClinic).map(([c, ts]) => {
+        const next = state.appts.filter((a) => a.clinic === c && a.date >= today).sort((a, b) => a.date - b.date)[0];
+        return `<li><span class="pp-mono" aria-hidden="true">${CLINICS[c].charAt(0)}</span><div class="grow"><div class="s-name">${CLINICS[c]}</div><div class="s-sub">${ts.map((t) => t.name).join(', ')}</div></div>${next ? `<span class="pill pill-booked">${fmtMonD.format(next.date)}</span>` : ''}</li>`;
+      }).join('');
+    }
+    function renderBudget() {
+      const spent = spentIn(monthOf);
+      const booked = bookedIn(monthOf);
+      const nextM = monthStart(today, 1);
+      const next = bookedIn(nextM) + TREATMENTS.filter((t) => !apptFor(t.id) && sameMonth(nextDue(t), nextM)).reduce((x, t) => x + t.price, 0);
+      $('[data-pb-spent]').textContent = eur(spent);
+      $('[data-pb-planned]').textContent = `of ${eur(spent + booked)} planned`;
+      $('[data-pb-booked]').textContent = eur(booked);
+      $('[data-pb-next-label]').textContent = `Expected in ${fmtMonShort.format(nextM)}`;
+      $('[data-pb-next]').textContent = eur(next);
+      $('[data-pb-upcoming]').innerHTML = upcoming(3).map(apptRow).join('') || '<li class="pp-empty">Nothing booked yet.</li>';
+    }
+    function renderView() {
+      if (view === 'planning') renderPlanning();
+      else if (view === 'discover') renderDiscover();
+      else if (view === 'budget') renderBudget();
+    }
+    function showView(next, focus) {
+      if (next !== view) {
+        buzz(5);
+        closeSheet();
+        hideToast();
+        view = next;
+        renderView();
+        $$('.ph-view', phoneEl).forEach((v) => {
+          const on = v.dataset.view === next;
+          v.hidden = !on;
+          v.classList.toggle('is-on', on);
+          if (on) v.scrollTop = 0;
+        });
+      }
+      tabBtns.forEach((b) => {
+        const on = b.dataset.tab === next;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        if (on && focus) b.focus();
+      });
+    }
+    tabBtns.forEach((b) => b.addEventListener('click', () => showView(b.dataset.tab)));
+    tabBar.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step || !e.target.classList.contains('tab')) return;
+      e.preventDefault();
+      const i = tabBtns.findIndex((b) => b.dataset.tab === view);
+      showView(tabBtns[(i + step + tabBtns.length) % tabBtns.length].dataset.tab, true);
+    });
+
+    /* ── The + button: what you can add, each leading somewhere real ── */
+    const ADD = [
+      { id: 'book', name: "Book what's due", sub: () => { const n = attention().length; return n ? `${plural(n, 'ritual needs', 'rituals need')} you right now` : 'Everything is on track'; } },
+      { id: 'plan', name: 'Plan your year', sub: () => 'Three questions, then your rituals and their cost' },
+      { id: 'log', name: 'Log a past session', sub: () => 'See how every detail is remembered' },
+    ];
+    $('[data-ph-add]').addEventListener('click', (e) => {
+      buzz(6);
+      clearTimeout(toastTimer);
+      hideToast();
+      lastTrigger = e.currentTarget;
+      $('[data-sheet-title]').textContent = 'Add';
+      $('[data-sheet-list]').innerHTML = ADD.map((a) => `<li><button type="button" class="add-row" data-add="${a.id}"><span class="grow"><span class="s-name">${a.name}</span><span class="s-sub">${a.sub()}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>`).join('');
+      sheet.hidden = false; scrim.hidden = false;
+      requestAnimationFrame(() => { sheet.classList.add('is-open'); scrim.classList.add('is-open'); });
+      $('[data-sheet-close]').focus({ preventScroll: true });
+    });
+    $('[data-sheet-list]').addEventListener('click', (e) => {
+      const row = e.target.closest('[data-add]');
+      if (!row) return;
+      const what = row.dataset.add;
+      lastTrigger = null;
+      closeSheet();
+      if (what === 'book') {
+        showView('home');
+        const first = $('.att .book', rail);
+        if (first) {
+          rail.scrollTo({ left: 0, behavior: reduced() ? 'auto' : 'smooth' });
+          first.focus({ preventScroll: true });
+        }
+      } else {
+        $(what === 'plan' ? '#plan' : '#history').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
+      }
+    });
+
     function render() {
       renderMarkers(markers, { onPick: openSheet });
       renderRail();
       renderCount();
+      renderView();
       firstPaint = false;
     }
     listeners.add(render);
