@@ -181,18 +181,9 @@
     const amb = $('.ambient');
     let lowBattery = false;
     const saveData = !!(navigator.connection && navigator.connection.saveData);
-    const motionEl = $('[data-motion-state]');
     function update() {
       const paused = document.hidden || lowBattery || saveData || reduced();
       amb.classList.toggle('is-paused', paused);
-      if (motionEl) {
-        let msg = 'Motion is on · background drifting';
-        if (reduced()) msg = 'Reduced motion · background still';
-        else if (lowBattery) msg = 'Low battery · background paused';
-        else if (saveData) msg = 'Data saver · background paused';
-        motionEl.textContent = msg;
-        motionEl.classList.toggle('is-still', paused && !document.hidden);
-      }
     }
     document.addEventListener('visibilitychange', update);
     reduceMQ.addEventListener ? reduceMQ.addEventListener('change', update) : reduceMQ.addListener(update);
@@ -1041,21 +1032,5 @@
     } else {
       go(st.step, { focus: false });
     }
-  })();
-
-  /* ───────── CRAFT demos ───────── */
-  (function craft() {
-    const roll = $('[data-craft-roll]');
-    let v = 1195;
-    primeRoll(roll, v);
-    $('[data-craft-reroll]').addEventListener('click', () => { buzz(6); v += 45; roll._seen = true; setRoll(roll, v); });
-
-    const press = $('[data-press-demo]');
-    const down = () => { press.classList.add('is-held'); press.textContent = 'Feels good'; buzz(8); };
-    const up = () => { press.classList.remove('is-held'); press.textContent = 'Hold me'; };
-    press.addEventListener('pointerdown', down);
-    ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach((ev) => press.addEventListener(ev, up));
-    press.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) down(); });
-    press.addEventListener('keyup', up);
   })();
 })();

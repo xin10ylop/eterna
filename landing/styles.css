@@ -60,7 +60,7 @@ body {
   overflow-x: hidden;
 }
 @supports (overflow: clip) { html, body { overflow-x: clip; } }
-.hero-grid > *, .map-grid > *, .split > *, .ahead-grid > *, .craft-grid > * { min-width: 0; }
+.hero-grid > *, .map-grid > *, .split > *, .ahead-grid > * { min-width: 0; }
 img, svg { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
@@ -870,38 +870,6 @@ q { quotes: "“" "”"; color: var(--ink); font-weight: 500; }
 .ritual-list .rl-cost { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .plan-foot { text-align: center; font-size: 13.5px; color: var(--muted); margin-top: 18px; }
 
-/* ───── Craft ───── */
-.craft-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.craft { position: relative; padding: 0; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow var(--t) var(--ease), transform var(--t) var(--ease); }
-.craft:hover { box-shadow: inset 0 0 0 1px var(--line), var(--sh-lift); }
-.craft::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); pointer-events: none; }
-/* The demo is the card's media area, full-bleed, not a box inside a box. */
-.craft-demo {
-  height: 170px; padding: 20px; background: var(--porcelain); border-bottom: 1px solid var(--line);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-}
-.craft-text { display: flex; flex-direction: column; padding: 20px 24px 26px; }
-.craft.wide { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: stretch; }
-.craft.wide .craft-demo { height: auto; min-height: 220px; border-bottom: 0; border-right: 1px solid var(--line); }
-.craft.wide .craft-text { justify-content: center; padding: 28px 32px; }
-.craft.wide h3 { font-size: 22px; }
-.craft h3 { font-size: 18px; font-weight: 700; letter-spacing: -.015em; }
-.craft p { color: var(--sub); font-size: 15px; margin-top: 8px; line-height: 1.55; }
-.craft-num { font-size: 36px; font-weight: 700; letter-spacing: -.03em; line-height: 1.15; }
-.press-demo { min-width: 140px; }
-.press-demo.is-held { transform: scale(.94); box-shadow: 0 3px 10px -4px rgba(148,71,47,.6); }
-.mini-skel { width: 70%; display: flex; flex-direction: column; gap: 9px; }
-.mini-skel span { height: 14px; border-radius: 7px; background: #EDE7E3; animation: skel 1.4s ease-in-out infinite; }
-.mini-skel span:first-child { width: 45%; height: 18px; }
-.mini-skel span.s { width: 70%; }
-.icons { flex-direction: row; gap: 18px; }
-.icons figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.icons img { border-radius: 14px; box-shadow: 0 6px 16px -8px rgba(84,46,32,.45); }
-.icons figure:nth-child(2) img, .icons figure:nth-child(3) img { box-shadow: 0 6px 16px -8px rgba(20,14,12,.6); }
-.icons figcaption { font-size: 12px; color: var(--sub); font-weight: 500; }
-.motion-state { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
-.motion-state::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--positive); box-shadow: 0 0 0 4px #E3EFE0; }
-.motion-state.is-still::before { background: var(--muted); box-shadow: 0 0 0 4px #EEECEB; }
 
 /* ───── Launch ───── */
 .launch { padding: 140px 0 150px; }
@@ -938,8 +906,6 @@ q { quotes: "“" "”"; color: var(--ink); font-weight: 500; }
   .hero-ctas { justify-content: center; }
   .split { grid-template-columns: 1fr; gap: 40px; }
   .ahead-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin: 0 auto; }
-  .craft-grid { grid-template-columns: 1fr 1fr; }
-  .craft.wide { grid-column: 1 / -1; }
   .nav-links { display: none; }
   .section { padding: 96px 0; }
 }
@@ -958,11 +924,6 @@ q { quotes: "“" "”"; color: var(--ink); font-weight: 500; }
   .map-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .map-stage .avatar-box { height: 460px; }
   .map-detail { max-width: none; }
-  .craft-grid { grid-template-columns: minmax(0, 1fr); }
-  .craft.wide { display: flex; flex-direction: column; }
-  .craft.wide .craft-demo { height: 170px; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
-  .craft.wide .craft-text { padding: 20px 24px 26px; }
-  .craft.wide h3 { font-size: 18px; }
   .section { padding: 80px 0; }
   .section-head { margin-bottom: 44px; }
   .plan { padding: 30px 20px 26px; border-radius: 22px; }
@@ -984,14 +945,11 @@ q { quotes: "“" "”"; color: var(--ink); font-weight: 500; }
   .budget-rows div { padding-left: 10px; }
   .footer-inner { flex-direction: column; text-align: center; }
 }
-@media (hover: none) {
-  .craft:hover { box-shadow: inset 0 0 0 1px var(--line), var(--sh-card); }
-}
 
 /* ───── Reduced motion: no travel, no loops. State changes stay visible as quick fades. ───── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .blob, .marker .ripple, .marker.is-new, .sk, .mini-skel span, .build-list li.is-active::before,
+  .blob, .marker .ripple, .marker.is-new, .sk, .build-list li.is-active::before,
   .plan-step, .cal-grid, .zd-anim, .field-error, .plan-building .plan-q::after { animation: none !important; }
   .marker .ripple { opacity: .5; transform: scale(1.8); }
   .js .reveal, .js .reveal.in { opacity: 1; transform: none; transition: none; }
